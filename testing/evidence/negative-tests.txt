@@ -1,0 +1,8 @@
+TEST 1: empty cart (expect EMPTY_CART)
+{"error":{"code":"EMPTY_CART","message":"Send between 1 and 50 items."}}
+TEST 2: unknown order number (expect ORDER_NOT_FOUND)
+{"error":{"code":"ORDER_NOT_FOUND","message":"No order with that number."}}
+TEST 3: payment without staff key (expect UNAUTHORIZED)
+{"error":{"code":"UNAUTHORIZED","message":"A valid X-Staff-Key header is required."}}
+TEST 4: kitchen queue without staff key (expect UNAUTHORIZED)
+{"error":{"code":"UNAUTHORIZED","message":"A valid X-Staff-Key header is required."}}
