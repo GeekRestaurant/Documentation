@@ -70,14 +70,14 @@ The change due is stored on the order (cashier list shows `payment.change`).
 ### POST /api/v1/orders/{order_no}/cancel (Cashier key)
 Response `200`: order with `"payment_status":"CANCELLED"` and `"fulfillment_status":"CANCELLED"`.
 
-### GET /api/v1/kitchen/orders (Kitchen key)
+### GET /api/v1/kitchen/orders (Kitchen or Cashier key)
 Paid orders only, oldest first, no prices.
 Response `200`:
 ```json
 {"data":[{"order_no":"A1001","fulfillment_status":"RECEIVED","items":[{"name":"Cheese","quantity":1}],"created_at":"2026-12-06T05:39:59.483Z"}]}
 ```
 
-### PATCH /api/v1/orders/{order_no}/preparing | /ready | /complete (Kitchen key)
+### PATCH /api/v1/orders/{order_no}/preparing | /ready | /complete (Kitchen or Cashier key)
 No body. Response `200`: the order with its new `fulfillment_status`.
 
 ### GET /api/v1/display/orders (no key)
