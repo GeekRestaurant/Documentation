@@ -138,3 +138,13 @@ Discount status is `PENDING_VERIFICATION` until the cashier takes payment, then 
 - `reference`: optional, up to 40 characters (QR Ph or card approval reference)
 
 New errors: `INVALID_PAYMENT_METHOD` (400), `INVALID_DISCOUNT_TYPE` (400), `DISCOUNT_VERIFICATION_REQUIRED` (409), `EXACT_AMOUNT_REQUIRED` (400).
+
+## Service type (added Dec 15)
+
+`POST /api/v1/orders` accepts one more optional field:
+
+- `service_type`: `DINE_IN` (default) or `TAKE_OUT`. Spaces and dashes are accepted (`take out`, `take-out`) and the value is not case sensitive.
+
+Order responses include `service_type` (orders created before this field existed are shown as `DINE_IN`).
+
+New error: `INVALID_SERVICE_TYPE` (400), returned when the value is anything else.
