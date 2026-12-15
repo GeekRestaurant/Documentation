@@ -115,3 +115,26 @@ curl -X PATCH http://192.168.100.11:8000/api/v1/orders/A1001/payment -H "X-Staff
 ## Needs from Gian's laptop
 
 Docker Desktop open, ERPNext running, Kong and backend running, laptop awake and on the same Wi-Fi.
+
+## Payment methods and discounts (added Dec 15)
+
+`POST /api/v1/orders` accepts two optional fields:
+
+- `payment_method`: `CASH` (default), `QRPH` or `CARD`
+- `discount_type`: `NONE` (default), `SENIOR` or `PWD`
+
+The backend still accepts `PREGNANT` (a store policy discount, 10% by default), but the kiosk does not offer it.
+
+Order responses now include `subtotal`, `discount` (null, or `type`, `label`, `rate`, `amount`, `status`), `total` (the amount to pay, with the discount already taken off), `payment_method`, and `payment` (null until paid; then `method`, `amount_received`, `change`, `paid_at`).
+
+Discount status is `PENDING_VERIFICATION` until the cashier takes payment, then `VERIFIED` or `REJECTED`. Senior and PWD: 20% off after removing 12% VAT. The cashier app must not apply a second discount.
+
+`PATCH /api/v1/orders/{order_no}/payment` (cashier) body fields:
+
+- `method`: `CASH`, `QRPH` or `CARD` (default: the method chosen at the kiosk)
+- `amount_received`: number. QRPH and CARD must equal the amount due exactly.
+- `discount_verified`: `true` or `false`. Required when the order has a discount. `false` means the ID check failed and the customer pays the subtotal.
+- `discount_id_number`: optional. Only the last 4 characters are kept.
+- `reference`: optional, up to 40 characters (QR Ph or card approval reference)
+
+New errors: `INVALID_PAYMENT_METHOD` (400), `INVALID_DISCOUNT_TYPE` (400), `DISCOUNT_VERIFICATION_REQUIRED` (409), `EXACT_AMOUNT_REQUIRED` (400).
